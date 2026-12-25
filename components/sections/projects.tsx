@@ -1,6 +1,3 @@
-import { ViewTransition } from "react";
-import Link from "next/link";
-
 import { featuredProjects, type FeaturedProject } from "@/app/data/projects";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -76,14 +73,7 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
           {project.eyebrow}
         </p>
         <CardTitle className="mt-4 text-2xl font-semibold tracking-tight">
-          {project.page ? (
-            // Becomes the headline of the page the footer links to.
-            <ViewTransition name={project.page.mark}>
-              <span className="block w-fit">{project.name}</span>
-            </ViewTransition>
-          ) : (
-            project.name
-          )}
+          {project.name}
         </CardTitle>
         <CardDescription>{project.tagline}</CardDescription>
       </CardHeader>
@@ -125,20 +115,13 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
           <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
           Open demo
         </Button>
-        {project.page && (
+        {project.play && (
           <Button
             variant="outline"
             nativeButton={false}
-            render={
-              <Link
-                href={project.page.href}
-                transitionTypes={["nav-forward"]}
-                data-track="project_click"
-                data-track-label={`${project.name} · page`}
-              />
-            }
+            render={<a href={project.play.href} />}
           >
-            {project.page.label}
+            {project.play.label} <span aria-hidden>↓</span>
           </Button>
         )}
         {project.sourceHref ? (

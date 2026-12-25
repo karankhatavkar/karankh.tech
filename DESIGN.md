@@ -77,18 +77,20 @@ Changing the theme later = swapping the preset variables in `app/globals.css`; c
 
 Scroll sections share the hero text's inset on **both sides**: full-width container with `px-[clamp(64px,7vw,110px)]` in `app/page.tsx`, no max-width. Karan rejected a centered `max-w-6xl` box ("very centric, blank space on sides, doesn't match the first page") and an asymmetric left-only alignment. Result: "About me", every section label, and the footer start exactly under "Hey, I'm", mirrored on the right.
 
-**Updated Dec 25, 2026:** the inset is now one variable, `--frame`, applied with the `frame-x` utility (`app/globals.css`) by the slides, the hero and the RFP page, so the right edges line up too. It is the same clamp as before from `sm` up; phones get a plain 24px, because 64px a side left 262px of a 390px screen for text. Body copy is justified from `sm` up only: at phone measures justification opens rivers.
+**Updated Dec 25, 2026:** the inset is now one variable, `--frame`, applied with the `frame-x` utility (`app/globals.css`) by the slides, the hero and the RFP slide, so the right edges line up too. It is the same clamp as before from `sm` up; phones get a plain 24px, because 64px a side left 262px of a 390px screen for text. Body copy is justified from `sm` up only: at phone measures justification opens rivers.
 
-## RFP project page (built Dec 25, 2026)
+## The RFP slide (built Dec 25, 2026)
 
-`/projects/rfp-bid-manager` is the one project with a page of its own. It opens on a 3D building, ported from the RFP app's own landing page and redrawn as a white architectural model in this site's tokens. Each floor is one stage of the job; the write-up underneath says the same four things in words.
+The RFP Bid Manager project has a screen of its own on the home page (`#rfp`), right after the two featured cards: its text on the left, and beside it a 3D building, ported from the RFP app's own landing page and redrawn as a white architectural model in this site's tokens. Each floor is one stage of the job.
 
-- **The scroll is the only source of truth.** The stage is `sticky` in a tall track, and where the scroll stands decides which floor is open. Markers, buttons and taps on the model move the scroll instead of opening a floor directly. No scroll hijacking.
+It started as a page at `/projects/rfp-bid-manager` whose floors opened as you scrolled. Karan's feedback the same day: it did not feel interactive, and it should not send people to a different page. That address now leads to the slide, and scrolling only scrolls.
+
+- **It shows that it is playable.** The building turns, leans towards the cursor, and until someone opens a floor the floors take turns sliding out with their marker lit. Pointing at a floor slides it out; clicking opens it; dragging turns the model; the crane and the truck answer a tap.
+- **Everything happens in place.** On wide screens an open floor's card takes the place of the text. On narrow ones it folds open under the model, and the page scrolls only as far as it takes to show both.
 - **Two compositions, one query.** `tour-wide` (`app/globals.css`) and `TOUR_WIDE` (`lib/rfp/tour.ts`) must stay identical: CSS places the text and cards by one, the scene frames the model by the other.
 - **Monochrome on purpose.** Every material is a theme token or a mix of two, read from CSS at runtime. Work a bid left out is drawn in drafting hatch (`hatch` utility), the convention for "not in contract". The one colour is the green flag.
-- **It degrades in steps.** The SVG drawing (`building-poster.tsx`) stands in until WebGL is running and stays if it never does. Reduced motion swaps every move for a short fade. Without scripts the page is the drawing plus the write-up.
-- **Weight.** three.js is a dynamic import, loaded on this page only.
-- `StoreyStack` marks each floor in the write-up with a small CSS 3D stack that turns with the scroll (`animation-timeline: view()`).
+- **It degrades in steps.** An SVG drawing (`building-poster.tsx`) goes up when the scene is slow or WebGL is missing, and its floors open too. Reduced motion swaps every move for a short fade. Without scripts the slide is its text.
+- **Weight.** three.js (about 150 KB gzipped) is a dynamic import, fetched when the slide is about a screen away and never on the first screen. The loop stops while the slide is out of view.
 
 ## About section (built Jul 14, 2026 — from a bento reference Karan supplied)
 
@@ -151,8 +153,6 @@ Everything else stays quiet and asymmetric — outgoing content shouldn't compet
 | Old page | 180ms — fades and drifts up 10px, clearing out of the way |
 | New page | 380ms after a 60ms beat — rises 16px as a 4px blur and transparency clear |
 | Going back | the same, vertically reversed, via `nav-back` on the header's back link |
-
-The featured card's "RFP Bid Manager" travels the same way into the headline of its page, under its own name, `rfp-mark`.
 
 **Reduced motion** zeroes every view-transition duration, handing back the browser's instant swap.
 

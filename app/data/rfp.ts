@@ -1,8 +1,8 @@
 import { featuredProjects } from "./projects";
 
-// Content for /projects/rfp-bid-manager: the invented tender the building tour
-// plays through, and the write-up underneath it. The tour's markup, its state
-// and the 3D scene all read the tender from here, so prices and rankings agree.
+// The invented tender that the building on the home page plays through. The floor
+// cards, their state and the 3D scene all read it from here, so prices and
+// rankings agree.
 
 export type ScopeKey = "permits" | "after" | "freight";
 
@@ -77,111 +77,16 @@ export const totalOf = (bid: Bid, added: ReadonlySet<ScopeKey>) =>
 export const rankBids = (added: ReadonlySet<ScopeKey>) =>
   [...bids].sort((a, b) => totalOf(a, added) - totalOf(b, added));
 
-export type Floor = {
-  code: string;
-  where: string;
-  title: string;
-  /** The write-up's version of the same floor: what the app does there. */
-  detail: string;
-  /** What it runs on, in the site's mono caption voice. */
-  runsOn: string[];
-};
+export type Floor = { code: string; where: string; title: string };
 
-// Ground up. Order is load-bearing: it is the order of the storeys in the
-// model, the scroll steps of the tour, and the rows of the write-up.
+// Ground up. Order is load-bearing: it is the order of the storeys in the model.
 export const floors: Floor[] = [
-  {
-    code: "G",
-    where: "Ground floor",
-    title: "Read the RFP",
-    detail:
-      "PDF, Excel and Word go in, and tables stay tables. The model drafts the project description and pulls out the requirements every bid gets checked against.",
-    runsOn: ["pdfplumber", "Gemini"],
-  },
-  {
-    code: "1",
-    where: "1st floor",
-    title: "Answer the RFIs",
-    detail:
-      "Questions from every contractor land in one table, sorted by discipline and by who has to answer. Related ones get grouped. A draft answer only appears when the RFP actually contains it.",
-    runsOn: ["Gemini", "rule-based fallback"],
-  },
-  {
-    code: "2",
-    where: "2nd floor",
-    title: "Tally the bids",
-    detail:
-      "No two contractors price a job the same way. Each proposal is mapped onto one shared set of sections, with inclusions and exclusions listed, and you check the result before it is imported.",
-    runsOn: ["structured output", "human review"],
-  },
-  {
-    code: "R",
-    where: "Roof",
-    title: "Recommend the award",
-    detail:
-      "Rules score each vendor on price, timeline, question quality and completeness. Next to that sits a written memo with risk flags and a named vendor. Both export to Excel and PDF.",
-    runsOn: ["rule-based scoring", "XlsxWriter", "ReportLab"],
-  },
+  { code: "G", where: "Ground floor", title: "Read the RFP" },
+  { code: "1", where: "1st floor", title: "Answer the RFIs" },
+  { code: "2", where: "2nd floor", title: "Tally the bids" },
+  { code: "R", where: "Roof", title: "Recommend the award" },
 ];
 
-const project = featuredProjects.find(({ name }) => name === "RFP Bid Manager")!;
-
-export const rfpPage = {
-  path: project.page!.href,
-  /** Last change to this page's content, for the sitemap. Same rule as
-   *  `site.homeUpdated`: bumped by hand, never a build date. */
-  updated: "2026-12-25",
-  name: project.name,
-  eyebrow: project.eyebrow,
-  liveHref: project.liveHref,
-  description:
-    "A construction tender from RFP to award, shown as a 3D building you walk through floor by floor. How RFP Bid Manager reads RFPs, answers RFIs and compares bids.",
-  // Second display deck, same treatment as the home hero: key terms in full
-  // ink, connective words muted.
-  deck: [
-    { text: "A construction tender, ", muted: true },
-    { text: "from RFP to award.", muted: false },
-  ],
-  support:
-    "Built for owner’s representatives. Every floor of the building is one stage of the job.",
-  problem: {
-    label: "The problem",
-    statement: "The lowest number isn’t always the lowest bid.",
-    body: "An owner’s rep sends one RFP to several contractors and gets back a pile of questions, plus prices that don’t cover the same work. In the sample tender above, the cheapest bid left out $154,000 of scope. Price that in and it becomes the most expensive of the three. The app makes that visible before anyone signs.",
-  },
-  build: { label: "Floor by floor" },
-  decisions: {
-    label: "How it holds up",
-    items: [
-      {
-        title: "A person signs off",
-        detail:
-          "Parsed proposals go through a review step before they count as bids. The memo names a vendor. The award stays a human decision.",
-      },
-      {
-        title: "Answers have a shape",
-        detail:
-          "Every model call returns JSON against a fixed schema, so its output drops into the same tables a person would fill in by hand.",
-      },
-      {
-        title: "It works without the model",
-        detail:
-          "Question parsing, duplicate checks and vendor scoring all have rule-based versions that keep running when the model can’t.",
-      },
-    ],
-  },
-  stack: [
-    "Next.js",
-    "Python",
-    "FastAPI",
-    "Gemini",
-    "pdfplumber",
-    "XlsxWriter",
-    "ReportLab",
-    "three.js",
-  ],
-  closing: {
-    heading: "See the real thing.",
-    body: "The app is live. Sign-in is by invitation, so email me for access.",
-  },
-};
+export const rfp = featuredProjects.find(
+  ({ name }) => name === "RFP Bid Manager",
+)!;

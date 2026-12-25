@@ -64,6 +64,9 @@ The deck today is the **interim flow** above — five slides, one short of targe
 - **BACKGROUND never became its own slide.** It merged into **ABOUT** as a horizontal
   track. That is a permanent change, not a staging step — the target above is updated to
   match.
+- **RFP IN 3D joined on Dec 25, 2026**, between FEATURED and DEPTH, so the deck runs six
+  slides. It is the second featured build again, as something to play with instead of read
+  about. See *The RFP slide* in DESIGN.md.
 - **A testimonial panel shipped in ABOUT** and is not part of any decision recorded here:
   auto-rotating vertical ticker, no controls, scales to any number of entries in
   `app/data/testimonials.ts`. Currently seeded with visibly-marked placeholders — real,

@@ -17,6 +17,8 @@ export const slides: Slide[] = [
   // land before any claim the site makes about itself (FLOW.md — "evidence
   // before claims"). About follows as the method behind them.
   { id: "projects", label: "Featured" },
+  // The second of those builds, as something to play with instead of read about.
+  { id: "rfp", label: "RFP in 3D" },
   // Depth absorbs Skills + More projects: the six supporting repos and the
   // toolkit are one argument (the ML the RAG work stands on), not two slides.
   { id: "depth", label: "Depth" },

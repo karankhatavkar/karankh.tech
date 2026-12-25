@@ -14,7 +14,7 @@
    the layout and the snapping can never disagree. */
 @custom-variant slides (@media (width >= 64rem) and (height >= 44rem));
 
-/* The RFP building tour sets its text beside the model rather than above it.
+/* The RFP slide sets its text beside the 3D building rather than above it.
    Shape decides as much as width: a phone on its side is too short to stack,
    and an upright tablet is too tall not to.
    Mirrored by `TOUR_WIDE` in `lib/rfp/tour.ts`, which the 3D scene lays itself
@@ -22,6 +22,14 @@
 @custom-variant tour-wide {
   @media (width >= 64rem) and (aspect-ratio >= 1),
     (width >= 40rem) and (aspect-ratio >= 4/3) {
+    @slot;
+  }
+}
+
+/* Where the building's floor markers have room to carry their names. Elsewhere
+   the badge stands alone and the name appears beside it when the floor moves. */
+@custom-variant tour-names {
+  @media (width >= 40rem) and (aspect-ratio < 1), (width >= 80rem) {
     @slot;
   }
 }
@@ -44,7 +52,7 @@
 }
 
 /* Drafting hatch: on a drawing it marks work that is not in the contract. The
-   RFP page uses it for scope a bid left out, matching the 3D blocks. */
+   building's bid card uses it for scope a bid left out, matching the 3D blocks. */
 @utility hatch {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -151,15 +159,11 @@ html {
    arrives — outgoing content shouldn't compete with what you asked for — and
    the headline lands a beat before the post list so the page reads top-down.
 
-   The featured card's "RFP Bid Manager" does the same thing with its own name,
-   `rfp-mark`: the card's title becomes the headline of the page it opens.
-
    These rules are the entire feature. Without View Transitions support the
    navigation just happens, and every element is in the HTML at full opacity
    either way: nothing here is load-bearing for content being visible. */
 
-::view-transition-group(writing-mark),
-::view-transition-group(rfp-mark) {
+::view-transition-group(writing-mark) {
   /* Same curve and weight as the twin panel's flight, so the two read as one
      motion system rather than two animations that happen to share a site. */
   animation-duration: 460ms;
@@ -170,8 +174,7 @@ html {
    Blurring the crossfade at its midpoint turns that re-set from an
    interpolation artifact into the point of the move: the word resolves into
    its page form as it travels. */
-::view-transition-image-pair(writing-mark),
-::view-transition-image-pair(rfp-mark) {
+::view-transition-image-pair(writing-mark) {
   animation: 460ms cubic-bezier(0.32, 0.72, 0, 1) both vt-resolve;
 }
 
@@ -363,14 +366,7 @@ html:active-view-transition-type(nav-back)::view-transition-new(root) {
   animation: twin-think 1.2s ease-in-out infinite;
 }
 
-/* RFP building tour: the drawing only shows itself if the 3D model is slow to
-   arrive, and a contractor's question is read before the answer lands. */
-@keyframes tour-arrive {
-  from {
-    opacity: 0;
-  }
-}
-
+/* RFP building: a contractor's question is read before the answer lands. */
 @keyframes tour-reply {
   from {
     opacity: 0;

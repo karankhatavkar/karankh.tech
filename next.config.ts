@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
     // happens without animating — nothing to fall back to.
     viewTransition: true,
   },
+  async redirects() {
+    // The RFP building had a page of its own for a day before it moved onto
+    // the home page. Temporary, so the address stays free for a page to return to.
+    return [
+      {
+        source: "/projects/rfp-bid-manager",
+        destination: "/#rfp",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     // In dev, proxy /api/* to the local Python twin (uvicorn on :8000) so the
     // browser can talk to it same-origin. In production Vercel serves the
