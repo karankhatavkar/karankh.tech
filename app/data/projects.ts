@@ -5,101 +5,41 @@ export type Project = {
   href: string;
 };
 
-/** A stage in a project's pipeline strip. An array renders as one stage doing
- *  two things at once — the shape is load-bearing, so only use it when the
- *  build really does fan out. */
-export type PipelineNode = string | string[];
-
 export type FeaturedProject = {
   name: string;
+  /** What kind of thing it is. The slide puts "Featured 1/2" in front. */
   eyebrow: string;
-  tagline: string;
   summary: string;
-  pipeline: { label: string; nodes: PipelineNode[] };
-  capabilities: { label: string; detail: string }[];
   tech: string[];
   liveHref: string;
-  /** Where the project can be played with on this page. */
-  play?: { href: string; label: string };
   /** Omitted when the repo stays private. */
   sourceHref?: string;
   /** Stands in for the source button when there is nothing to link to. */
   sourceNote?: string;
 };
 
-// Two builds share the "Featured" slide: the RAG system that carries the pitch,
-// and the agentic SaaS that shows the same method shipped as a product.
-// Both are live and clickable — the whole point of the slide is that a reader
-// can go press the thing rather than take the copy's word for it. Keep the
-// copy tight: side by side, these cards have half the width they used to.
+// The two builds the page leads with, in the order it shows them. Each has a
+// slide of its own with a 3D model to play with (`components/rfp`,
+// `components/edgar`); both are live, so a reader can go press the thing rather
+// than take the copy's word for it.
 export const featuredProjects: FeaturedProject[] = [
-  {
-    name: "EdgarBrief",
-    // The slide is already titled "Featured", so the eyebrow only classifies.
-    eyebrow: "RAG system",
-    tagline: "Grounded retrieval over a corpus of SEC 10-K filings.",
-    summary:
-      "Ask about SEC filings in plain language. Every answer cites the passage it came from, and it tells you when the filings can't answer the question.",
-    pipeline: {
-      label: "Retrieval pipeline",
-      nodes: [
-        "query",
-        // Two retrievers in one stage is the hybrid half of the pitch.
-        ["semantic", "lexical"],
-        "RRF fusion",
-        "cited answer",
-      ],
-    },
-    capabilities: [
-      {
-        label: "Hybrid retrieval",
-        detail: "pgvector semantic search and Postgres full-text, fused with RRF.",
-      },
-      {
-        label: "Grounded by design",
-        detail:
-          "Every claim cites a passage. When the filings don't back it up, it says so instead of guessing.",
-      },
-      {
-        label: "Structure-aware chunking",
-        detail: "Heading-anchored, token-bounded, 10-K tables kept whole.",
-      },
-    ],
-    tech: ["Python", "FastAPI", "LangGraph", "PydanticAI", "pgvector", "RAGAS", "Gemini"],
-    liveHref: "https://edgarbrief.karankh.tech/",
-    sourceHref: "https://github.com/karankhatavkar/edgarbrief",
-  },
   {
     name: "RFP Bid Manager",
     eyebrow: "Agentic SaaS",
-    tagline: "Construction bids, from RFP upload to a named recommendation.",
     summary:
       "An agent for owner's reps running construction bids. It reads the RFP, pulls scattered contractor questions into one table, and recommends a vendor.",
-    pipeline: {
-      label: "Bid pipeline",
-      // Linear on purpose — nothing here genuinely fans out, so it stays a
-      // straight run rather than borrowing EdgarBrief's stacked stage.
-      nodes: ["PDF · Excel · Word", "extraction", "normalized bids", "memo"],
-    },
-    capabilities: [
-      {
-        label: "Mixed-format ingest",
-        detail: "PDF, Excel and Word in; table-aware text out.",
-      },
-      {
-        label: "Comparable by construction",
-        detail:
-          "Every vendor's pricing normalized into one shared set of sections.",
-      },
-      {
-        label: "Degrades honestly",
-        detail: "Rule-based parsing and scoring keep working when the model can't.",
-      },
-    ],
     tech: ["Next.js", "FastAPI", "LangGraph", "Gemini", "pdfplumber", "ReportLab"],
     liveHref: "https://rfp-bid-manager-karankh.vercel.app/",
-    play: { href: "#rfp", label: "Walk through it" },
     sourceNote: "Private repo",
+  },
+  {
+    name: "EdgarBrief",
+    eyebrow: "RAG system",
+    summary:
+      "Ask about SEC filings in plain language. Every answer cites the passage it came from, and it tells you when the filings can't answer the question.",
+    tech: ["Python", "FastAPI", "LangGraph", "PydanticAI", "pgvector", "RAGAS", "Gemini"],
+    liveHref: "https://edgarbrief.karankh.tech/",
+    sourceHref: "https://github.com/karankhatavkar/edgarbrief",
   },
 ];
 

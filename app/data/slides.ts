@@ -1,7 +1,7 @@
 import { hero } from "@/app/data/hero";
 
 export type Slide = {
-  /** Matches the `id` of the section inside the slide, so `#projects` and
+  /** Matches the `id` of the section inside the slide, so `#depth` and
    *  the rail's tick point at the same place. */
   id: string;
   /** What the rail reads while this slide holds the screen. */
@@ -13,12 +13,12 @@ export type Slide = {
 // This list is the single source of order for both the page and the rail.
 export const slides: Slide[] = [
   { id: "hero", label: hero.rail },
-  // The two shipped builds lead: they are the live, clickable proof, so they
-  // land before any claim the site makes about itself (FLOW.md — "evidence
-  // before claims"). About follows as the method behind them.
-  { id: "projects", label: "Featured" },
-  // The second of those builds, as something to play with instead of read about.
-  { id: "rfp", label: "RFP in 3D" },
+  // The two shipped builds lead, each as a 3D model to play with: they are the
+  // live, clickable proof, so they land before any claim the site makes about
+  // itself (FLOW.md — "evidence before claims"). About follows as the method
+  // behind them.
+  { id: "rfp", label: "RFP Bid Manager" },
+  { id: "edgarbrief", label: "EdgarBrief" },
   // Depth absorbs Skills + More projects: the six supporting repos and the
   // toolkit are one argument (the ML the RAG work stands on), not two slides.
   { id: "depth", label: "Depth" },

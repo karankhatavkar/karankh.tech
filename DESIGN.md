@@ -49,7 +49,7 @@ The old custom palette (`ground`/`ink`/`hairline` hexes) is **retired**. Equival
 | inset panels | `muted` |
 | rules, borders | `border` (applied globally by the base layer) |
 | dark CTA / send button | `primary` + `primary-foreground` |
-| status green (semantic only) | no theme token — semantic emerald dot (`bg-emerald-500`), used solely for availability / twin-online, plus the topping-out flag on the RFP building once the award is made. No decorative accent color anywhere. |
+| status green (semantic only) | no theme token — semantic emerald dot (`bg-emerald-500`), used solely for availability / twin-online, plus one "settled" mark on each featured model: the flag on the RFP building once the award is made, the lamp on the EdgarBrief tower once an answer is backed. No decorative accent color anywhere. |
 
 Changing the theme later = swapping the preset variables in `app/globals.css`; components don't change.
 
@@ -77,20 +77,32 @@ Changing the theme later = swapping the preset variables in `app/globals.css`; c
 
 Scroll sections share the hero text's inset on **both sides**: full-width container with `px-[clamp(64px,7vw,110px)]` in `app/page.tsx`, no max-width. Karan rejected a centered `max-w-6xl` box ("very centric, blank space on sides, doesn't match the first page") and an asymmetric left-only alignment. Result: "About me", every section label, and the footer start exactly under "Hey, I'm", mirrored on the right.
 
-**Updated Dec 25, 2026:** the inset is now one variable, `--frame`, applied with the `frame-x` utility (`app/globals.css`) by the slides, the hero and the RFP slide, so the right edges line up too. It is the same clamp as before from `sm` up; phones get a plain 24px, because 64px a side left 262px of a 390px screen for text. Body copy is justified from `sm` up only: at phone measures justification opens rivers.
+**Updated Dec 25, 2026:** the inset is now one variable, `--frame`, applied with the `frame-x` utility (`app/globals.css`) by the slides, the hero and the featured slides, so the right edges line up too. It is the same clamp as before from `sm` up; phones get a plain 24px, because 64px a side left 262px of a 390px screen for text. Body copy is justified from `sm` up only: at phone measures justification opens rivers.
 
-## The RFP slide (built Dec 25, 2026)
+## The featured slides (built Dec 25, 2026)
 
-The RFP Bid Manager project has a screen of its own on the home page (`#rfp`), right after the two featured cards: its text on the left, and beside it a 3D building, ported from the RFP app's own landing page and redrawn as a white architectural model in this site's tokens. Each floor is one stage of the job.
+The two featured projects follow the intro directly, a screen each: RFP Bid Manager (`#rfp`), then EdgarBrief (`#edgarbrief`). Each has its text on the left and beside it a 3D model to play with, a white architectural model in this site's tokens. `#projects` wraps the pair.
 
-It started as a page at `/projects/rfp-bid-manager` whose floors opened as you scrolled. Karan's feedback the same day: it did not feel interactive, and it should not send people to a different page. That address now leads to the slide, and scrolling only scrolls.
+They replaced a slide with two project cards. The building began as a page at `/projects/rfp-bid-manager` whose floors opened as you scrolled. Karan's feedback the same day: it did not feel interactive, it should not send people to a different page, and both projects belong right after the intro. The old address now leads to the slide, and scrolling only scrolls.
 
-- **It shows that it is playable.** The building turns, leans towards the cursor, and until someone opens a floor the floors take turns sliding out with their marker lit. Pointing at a floor slides it out; clicking opens it; dragging turns the model; the crane and the truck answer a tap.
-- **Everything happens in place.** On wide screens an open floor's card takes the place of the text. On narrow ones it folds open under the model, and the page scrolls only as far as it takes to show both.
-- **Two compositions, one query.** `tour-wide` (`app/globals.css`) and `TOUR_WIDE` (`lib/rfp/tour.ts`) must stay identical: CSS places the text and cards by one, the scene frames the model by the other.
-- **Monochrome on purpose.** Every material is a theme token or a mix of two, read from CSS at runtime. Work a bid left out is drawn in drafting hatch (`hatch` utility), the convention for "not in contract". The one colour is the green flag.
-- **It degrades in steps.** An SVG drawing (`building-poster.tsx`) goes up when the scene is slow or WebGL is missing, and its floors open too. Reduced motion swaps every move for a short fade. Without scripts the slide is its text.
-- **Weight.** three.js (about 150 KB gzipped) is a dynamic import, fetched when the slide is about a screen away and never on the first screen. The loop stops while the slide is out of view.
+**RFP Bid Manager is a building.** Each floor is one stage of a tender. Until someone opens a floor they take turns sliding out with their marker lit. Pointing at a floor slides it out, clicking opens it; the crane and the truck answer a tap.
+
+**EdgarBrief is a filing tower.** Five sides for five companies, five drawers a side for fiscal 2021 to 2025: the 25 filings the app really searches. A question plays out as the app works:
+
+1. The company in question turns to the front, and two searchers on ladders pull pages, one by meaning and one by wording.
+2. Both piles merge into one on the desk.
+3. The cited pages stand up beside the tower, each tied to its drawer by a dotted thread, and the lamp on the roof turns green.
+4. The fourth question has no answer in the filings. Every page goes back, the lamp stays off, and the card says so. Keep this one: refusing is the point of the app.
+
+Drawers also open by hand. The answers are written by hand from the filings, and the card calls them samples.
+
+Rules for both:
+
+- **Everything happens in place.** On wide screens a card takes the place of the text. On narrow ones it folds open under the model, and the page scrolls only as far as it takes to show both.
+- **Two compositions, one query.** `tour-wide` (`app/globals.css`) and `MODEL_WIDE` (`lib/scene/wide.ts`) must stay identical: CSS places the text and cards by one, the scene frames the model by the other.
+- **Monochrome on purpose.** Every material is a theme token or a mix of two, read from CSS at runtime. Work a bid left out is drawn in drafting hatch (`hatch` utility), the convention for "not in contract". Each model has one green thing, and it means "settled": the flag on the building, the lamp on the tower.
+- **They degrade in steps.** A picture goes up when a scene is slow or WebGL is missing (`building-poster.tsx`, `public/edgar/filing-tower.webp`), and the cards open all the same. Reduced motion swaps every move for a short fade. Without scripts the slides are their text.
+- **Weight.** three.js (about 150 KB gzipped) is a dynamic import. The building loads once the page has settled and the intro has played, the tower while the building is on screen, and either one at once if someone gets there sooner. A model's loop stops while its slide is out of view.
 
 ## About section (built Jul 14, 2026 — from a bento reference Karan supplied)
 
@@ -114,7 +126,7 @@ Dropped from the reference: the hand-drawn arrow doodle (off-voice) and its seco
 
 On a laptop the page scrolls one screen at a time: a wheel flick advances exactly one section, like slides. On a phone it is the plain continuous page it always was. **No scroll hijacking** — this is native CSS scroll-snap, so trackpad momentum, the scrollbar, `Page Down`, `Home`/`End`, find-in-page and deep links all behave normally, and there is no JS in the scroll path.
 
-**One gate, defined once.** `@custom-variant slides` in `app/globals.css` is `(width >= 64rem) and (height >= 44rem)`; the snap rules and every `slides:` utility sit behind it, so the layout and the snapping can never disagree. The 44rem floor is measured, not guessed — below it the About and Projects slides stop fitting a screen, which is where a deck stops being worth it, so those windows fall back to the continuous page.
+**One gate, defined once.** `@custom-variant slides` in `app/globals.css` is `(width >= 64rem) and (height >= 44rem)`; the snap rules and every `slides:` utility sit behind it, so the layout and the snapping can never disagree. The 44rem floor is measured, not guessed — below it the About and EdgarBrief slides stop fitting a screen, which is where a deck stops being worth it, so those windows fall back to the continuous page.
 
 - `scroll-snap-type: y mandatory` on `html`; `scroll-snap-align: start` + `scroll-snap-stop: always` on `[data-slide]`. `stop: always` is what makes one flick move one slide instead of coasting past several.
 - `components/sections/slide.tsx` wraps each section: `min-h-svh` (never `h-`, so a slide grows rather than clipping) and the shared frame inset. Sections drop their `border-t` and rhythm padding in slide mode — the screen change *is* the separation.
@@ -124,7 +136,7 @@ On a laptop the page scrolls one screen at a time: a wheel flick advances exactl
 
 **Deck order** lives in `app/data/slides.ts` and drives both the page and the rail. Two composition changes fell out of making every section fit a screen, and both stand on their own merits:
 
-1. **Projects split in two** — the featured build (`#projects`) holds a screen alone, the rest of the work follows as `#more-projects`. The featured RAG system carries the whole pitch; it should not share a screen.
+1. **Projects split in two** — the featured builds (`#projects`) lead, the rest of the work follows inside Depth. Since Dec 25, 2026 each featured build has a screen of its own.
 2. **Education + Certifications share one screen** — three certification lines in a 900px void did not earn a slide. Both sections keep their own ids, so `#certifications` still resolves.
 
 Verified in headless Chrome at 1280×704, 1440×900 and 1512×800: every slide is exactly one viewport, no overflow. At 390×844 and 768×1024 snapping is `none` and the rail is `display: none`.

@@ -17,7 +17,7 @@
 /* The RFP slide sets its text beside the 3D building rather than above it.
    Shape decides as much as width: a phone on its side is too short to stack,
    and an upright tablet is too tall not to.
-   Mirrored by `TOUR_WIDE` in `lib/rfp/tour.ts`, which the 3D scene lays itself
+   Mirrored by `MODEL_WIDE` in `lib/scene/wide.ts`, which the 3D scene lays itself
    out by. */
 @custom-variant tour-wide {
   @media (width >= 64rem) and (aspect-ratio >= 1),

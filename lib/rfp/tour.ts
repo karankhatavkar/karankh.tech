@@ -3,11 +3,6 @@ import type { ScopeKey } from "@/app/data/rfp";
 // What the slide's markup (components/rfp/building-slide.tsx) and its 3D scene
 // (building-scene.js) have to agree on.
 
-/** Text beside the model, rather than stacked above it. The same query as the
- *  `tour-wide` variant in `app/globals.css`; change them together. */
-export const TOUR_WIDE =
-  "(width >= 64rem) and (aspect-ratio >= 1), (width >= 40rem) and (aspect-ratio >= 4/3)";
-
 /** The building's live state. React owns it; the scene reads it every frame. */
 export type TourPage = {
   open: number | null;

@@ -3,7 +3,8 @@
  *  honesty contract of the launch build (DESIGN.md, "Twin message bar"). */
 export type TwinSource = {
   label: string;
-  /** Anchor on this page; matches an `id` in `app/data/slides.ts`. */
+  /** Anchor on this page: an `id` in `app/data/slides.ts`, or `#projects`,
+   *  which wraps the two featured slides. */
   href: string;
 };
 
@@ -66,7 +67,7 @@ export const twinAnswers: TwinAnswer[] = [
     id: "shipped",
     match: ["ship", "shipped", "built", "build", "project", "work", "portfolio", "made"],
     reply:
-      "A RAG system running in production and an agentic SaaS I built myself. The featured one is further down this page with its retrieval pipeline broken out, and the supporting ML work sits under Depth. Three and a bit years of it now.",
+      "A RAG system running in production and an agentic SaaS I built myself. Both are on this page as 3D models you can play with, and the supporting ML work sits under Depth. Three and a bit years of it now.",
     sources: [FEATURED, DEPTH],
   },
   {
