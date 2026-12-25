@@ -82,6 +82,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // Lets Next jump to the top on a route change instead of gliding there
+      // (globals.css sets `scroll-behavior: smooth`). The RFP tour opens
+      // floors by scroll position, so a glide would play through all of them.
+      data-scroll-behavior="smooth"
       className={`${instrumentSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">

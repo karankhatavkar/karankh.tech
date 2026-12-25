@@ -29,7 +29,7 @@ Positioning shift baked into the design: **RAG expert first, agentic AI second**
 
 1. **Nav** — name left; `About · Projects · Experience · Notes` center; `Book a call ↗` right. ("Notes" appears only once the blog ships.)
 2. **Stats row** — honest, content-driven: `3+ years in ML` · `1 RAG in production` · `7 open-source projects`. Update as facts change.
-3. **Vertical rail** (left edge, mono, rotated) — `RAG & AGENTIC AI ENGINEER`, hairline rule, `2026`.
+3. **Vertical rail** (left edge, mono, rotated) — `RAG & AGENTIC AI ENGINEER`, hairline rule, `2026`. Below `sm` there is no margin to hold it, so it lies down as one line under the header, and the nav takes a row of its own under the name (Dec 25, 2026).
 4. **Two-deck display** (revised Jul 13, 2026 — replaces the bare `Hello`; the greeting alone carried no information and buried the name and positioning): deck 1 `Hey, I'm Karan.` (display size), deck 2 at ~45% scale `I build RAG systems & AI agents.` with the key terms in full ink and connective words muted. Both decks are the real `<h1>`.
 5. **Support line** (Karan's own wording — copy here should sound like him, not like AI-generated feature triads) — `— focused on moving RAG from concept to robust, verifiable production tech.` Followed by the pill `Book a call ↗` CTA (pills are reserved site-wide for this one action: nav, hero, contact finale).
 6. **Twin message bar** — directly below the intro line: pill-shaped input, green "online" dot, placeholder `Ask my twin — RAG work, agents, availability…`, dark circular send button. Mono microcopy beneath: `beta — answers from this site's content`. Candidate components: `input-group`, `button`, and (for answers) `message`/`bubble` — already installed.
@@ -49,7 +49,7 @@ The old custom palette (`ground`/`ink`/`hairline` hexes) is **retired**. Equival
 | inset panels | `muted` |
 | rules, borders | `border` (applied globally by the base layer) |
 | dark CTA / send button | `primary` + `primary-foreground` |
-| status green (semantic only) | no theme token — semantic emerald dot (`bg-emerald-500`), used solely for availability / twin-online. No decorative accent color anywhere. |
+| status green (semantic only) | no theme token — semantic emerald dot (`bg-emerald-500`), used solely for availability / twin-online, plus the topping-out flag on the RFP building once the award is made. No decorative accent color anywhere. |
 
 Changing the theme later = swapping the preset variables in `app/globals.css`; components don't change.
 
@@ -76,6 +76,19 @@ Changing the theme later = swapping the preset variables in `app/globals.css`; c
 ## Page frame (settled Jul 14, 2026)
 
 Scroll sections share the hero text's inset on **both sides**: full-width container with `px-[clamp(64px,7vw,110px)]` in `app/page.tsx`, no max-width. Karan rejected a centered `max-w-6xl` box ("very centric, blank space on sides, doesn't match the first page") and an asymmetric left-only alignment. Result: "About me", every section label, and the footer start exactly under "Hey, I'm", mirrored on the right.
+
+**Updated Dec 25, 2026:** the inset is now one variable, `--frame`, applied with the `frame-x` utility (`app/globals.css`) by the slides, the hero and the RFP page, so the right edges line up too. It is the same clamp as before from `sm` up; phones get a plain 24px, because 64px a side left 262px of a 390px screen for text. Body copy is justified from `sm` up only: at phone measures justification opens rivers.
+
+## RFP project page (built Dec 25, 2026)
+
+`/projects/rfp-bid-manager` is the one project with a page of its own. It opens on a 3D building, ported from the RFP app's own landing page and redrawn as a white architectural model in this site's tokens. Each floor is one stage of the job; the write-up underneath says the same four things in words.
+
+- **The scroll is the only source of truth.** The stage is `sticky` in a tall track, and where the scroll stands decides which floor is open. Markers, buttons and taps on the model move the scroll instead of opening a floor directly. No scroll hijacking.
+- **Two compositions, one query.** `tour-wide` (`app/globals.css`) and `TOUR_WIDE` (`lib/rfp/tour.ts`) must stay identical: CSS places the text and cards by one, the scene frames the model by the other.
+- **Monochrome on purpose.** Every material is a theme token or a mix of two, read from CSS at runtime. Work a bid left out is drawn in drafting hatch (`hatch` utility), the convention for "not in contract". The one colour is the green flag.
+- **It degrades in steps.** The SVG drawing (`building-poster.tsx`) stands in until WebGL is running and stays if it never does. Reduced motion swaps every move for a short fade. Without scripts the page is the drawing plus the write-up.
+- **Weight.** three.js is a dynamic import, loaded on this page only.
+- `StoreyStack` marks each floor in the write-up with a small CSS 3D stack that turns with the scroll (`animation-timeline: view()`).
 
 ## About section (built Jul 14, 2026 — from a bento reference Karan supplied)
 
@@ -138,6 +151,8 @@ Everything else stays quiet and asymmetric — outgoing content shouldn't compet
 | Old page | 180ms — fades and drifts up 10px, clearing out of the way |
 | New page | 380ms after a 60ms beat — rises 16px as a 4px blur and transparency clear |
 | Going back | the same, vertically reversed, via `nav-back` on the header's back link |
+
+The featured card's "RFP Bid Manager" travels the same way into the headline of its page, under its own name, `rfp-mark`.
 
 **Reduced motion** zeroes every view-transition duration, handing back the browser's instant swap.
 

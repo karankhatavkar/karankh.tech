@@ -35,7 +35,7 @@ export default function Home() {
           its own — two lines of small print do not make a slide. */}
       <Slide id="contact">
         <Contact />
-        <footer className="mt-16 flex flex-wrap justify-between gap-2 border-t py-10 font-mono text-xs text-muted-foreground slides:mt-0">
+        <footer className="mt-16 flex flex-wrap justify-between gap-2 border-t py-10 font-mono text-xs text-muted-foreground slides:mt-8">
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>

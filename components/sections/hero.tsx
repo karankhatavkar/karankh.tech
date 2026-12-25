@@ -55,16 +55,19 @@ export function Hero() {
     <div className="relative flex min-h-svh flex-col overflow-hidden">
       {/* <PortraitPlaceholder /> */}
 
-      <header className="relative z-10 flex items-center justify-between gap-6 py-6 pr-[clamp(24px,4.5vw,56px)] pl-[clamp(64px,7vw,110px)]">
+      {/* On a phone the links take a row of their own under the name, so the
+          blog and every section stay one tap away. */}
+      <header className="frame-x relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-6 max-sm:pb-4">
         <span className="text-base font-semibold tracking-tight">
           {profile.name}
         </span>
         <nav
           aria-label="Site"
-          className="hidden gap-[clamp(16px,2.6vw,34px)] text-sm text-muted-foreground sm:flex"
+          className="flex w-full gap-[clamp(16px,2.6vw,34px)] text-sm text-muted-foreground sm:w-auto"
         >
           {navLinks.map((link) => {
-            const className = "transition-colors hover:text-foreground";
+            const className =
+              "py-2 transition-colors hover:text-foreground sm:py-0";
 
             // Plain <a> for in-page anchors so the CSS smooth-scroll handles
             // them; next/link for the route so it prefetches the static shell.
@@ -95,17 +98,25 @@ export function Hero() {
       <section
         id="hero"
         aria-label="Introduction"
-        className="relative flex flex-1 flex-col justify-center pr-[clamp(24px,4.5vw,56px)] pl-[clamp(64px,7vw,110px)]"
+        className="frame-x relative flex flex-1 flex-col justify-center"
       >
+        {/* A phone has no margin to spare for the vertical rail, so there it
+            lies down as a line under the header. */}
+        <p className="mb-auto flex items-center gap-4 font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase sm:hidden">
+          {hero.rail}
+          <span className="h-px flex-1 bg-border" aria-hidden />
+          {hero.year}
+        </p>
+
         {/* In slide mode the fixed SlideRail takes over this rail's job for
             the whole deck, so the hero drops its local copy. */}
-        <div className="absolute inset-y-0 left-[clamp(18px,2.4vw,34px)] z-10 flex flex-col items-center justify-between py-6 slides:hidden">
+        <div className="absolute inset-y-0 left-[clamp(18px,2.4vw,34px)] z-10 hidden flex-col items-center justify-between py-6 sm:flex slides:hidden">
           <span className={railText}>{hero.rail}</span>
           <span className="my-4 w-px flex-1 bg-border" aria-hidden />
           <span className={railText}>{hero.year}</span>
         </div>
 
-        <ul className="relative z-10 mb-[clamp(28px,5vh,56px)] flex gap-[clamp(28px,4vw,56px)]">
+        <ul className="relative z-10 mb-[clamp(28px,5vh,56px)] flex max-sm:mt-10 gap-[clamp(28px,4vw,56px)]">
           {hero.stats.map((stat) => (
             <li key={stat.label}>
               <span className="block text-[clamp(20px,2.3vw,27px)] leading-none font-semibold tracking-tight tabular-nums">
@@ -142,7 +153,7 @@ export function Hero() {
           </div>
         </div>
 
-        <p className="relative z-10 mt-[clamp(36px,8vh,84px)] mb-7 text-[13px] text-muted-foreground">
+        <p className="relative z-10 mt-[clamp(36px,8vh,84px)] mb-7 max-sm:mt-auto max-sm:pt-9 text-[13px] text-muted-foreground">
           Scroll down ↓
         </p>
       </section>

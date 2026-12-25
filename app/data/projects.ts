@@ -19,6 +19,9 @@ export type FeaturedProject = {
   capabilities: { label: string; detail: string }[];
   tech: string[];
   liveHref: string;
+  /** A page of its own on this site. `mark` is the view-transition name its
+   *  headline shares with the card's title. */
+  page?: { href: string; label: string; mark: string };
   /** Omitted when the repo stays private. */
   sourceHref?: string;
   /** Stands in for the source button when there is nothing to link to. */
@@ -96,6 +99,11 @@ export const featuredProjects: FeaturedProject[] = [
     ],
     tech: ["Next.js", "FastAPI", "LangGraph", "Gemini", "pdfplumber", "ReportLab"],
     liveHref: "https://rfp-bid-manager-karankh.vercel.app/",
+    page: {
+      href: "/projects/rfp-bid-manager",
+      label: "Walk through it",
+      mark: "rfp-mark",
+    },
     sourceNote: "Private repo",
   },
 ];

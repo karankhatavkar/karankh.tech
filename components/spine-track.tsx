@@ -371,7 +371,8 @@ export function SpineTrack() {
         // `overscroll-x-contain` matters too: without it a horizontal flick
         // chains to the browser's back gesture and leaves the site.
         className={cn(
-          "flex overflow-x-auto overscroll-x-contain rounded-sm outline-none [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring/60 [&::-webkit-scrollbar]:hidden",
+          // Square corners: rounding would clip the ends off the hairline.
+          "flex overflow-x-auto overscroll-x-contain outline-none [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring/60 [&::-webkit-scrollbar]:hidden",
           // The grab cursor is the only affordance saying "this drags".
           dragging ? "cursor-grabbing select-none" : "cursor-grab",
         )}

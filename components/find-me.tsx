@@ -31,7 +31,7 @@ export function FindMe() {
               <Item
                 key={social.label}
                 size="sm"
-                className="group/social w-auto"
+                className="group/social w-auto max-sm:py-2"
                 render={
                   <a
                     href={social.href}

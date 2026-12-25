@@ -1,0 +1,97 @@
+/* The drawing behind the 3D building. `t`, `f` and `s` are the top, front and
+   side of each solid: one colour per material, shaded towards ink per face. */
+
+.drawing {
+  --c: var(--background);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.drawing g {
+  transition: transform 600ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Floors above the open one rise; the open one slides out towards you. */
+:global([data-open="0"]) .drawing :global(:is(.p1, .p2, .p3)),
+:global([data-open="1"]) .drawing :global(:is(.p2, .p3)),
+:global([data-open="2"]) .drawing :global(.p3) {
+  transform: translateY(-110px);
+}
+
+:global([data-open="0"]) .drawing :global(.p0),
+:global([data-open="1"]) .drawing :global(.p1),
+:global([data-open="2"]) .drawing :global(.p2) {
+  transform: translate(-120px, 48px);
+}
+
+.drawing :global(:is(.wall, .slab)) {
+  --c: var(--background);
+}
+.drawing :global(.metal) {
+  --c: var(--chart-1);
+}
+.drawing :global(.slate) {
+  --c: var(--chart-3);
+}
+.drawing :global(.blue) {
+  --c: var(--primary);
+}
+.drawing :global(.sky2) {
+  --c: var(--border);
+}
+.drawing :global(.leaf) {
+  --c: color-mix(in oklab, var(--chart-1), var(--ring) 55%);
+}
+.drawing :global(.gap) {
+  --c: var(--chart-2);
+}
+.drawing :global(.timber) {
+  --c: color-mix(in oklab, var(--border), var(--chart-1) 60%);
+}
+
+.drawing :global(.t) {
+  fill: var(--c);
+}
+.drawing :global(.f) {
+  fill: color-mix(in oklab, var(--c), var(--foreground) 7%);
+}
+.drawing :global(.s) {
+  fill: color-mix(in oklab, var(--c), var(--foreground) 15%);
+}
+
+.drawing :global(:is(.wood, .site, .carpet, .mint, .sky)) {
+  fill: var(--muted);
+}
+.drawing :global(.glass) {
+  fill: var(--border);
+}
+.drawing :global(.road) {
+  fill: var(--chart-1);
+}
+.drawing :global(.peg) {
+  fill: var(--muted);
+}
+.drawing :global(.plan) {
+  fill: none;
+  stroke: var(--background);
+  stroke-width: 1.5;
+}
+.drawing :global(.steel) {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+}
+.drawing :global(.line) {
+  fill: none;
+  stroke: var(--chart-3);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing g {
+    transition: none;
+  }
+}

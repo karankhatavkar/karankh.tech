@@ -23,7 +23,7 @@ export function Slide({ id, children, bleed = false, className }: SlideProps) {
       data-slide-id={id}
       className={cn(
         "relative flex w-full flex-col justify-center slides:min-h-svh",
-        !bleed && "px-[clamp(64px,7vw,110px)]",
+        !bleed && "frame-x",
         className,
       )}
     >

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { rfpPage } from "@/app/data/rfp";
 import { site } from "@/app/data/site";
 import { getAllPosts, lastTouched } from "@/lib/blog";
 
@@ -13,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: site.homeUpdated,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${site.url}${rfpPage.path}`,
+      lastModified: rfpPage.updated,
+      changeFrequency: "yearly",
+      priority: 0.8,
     },
     {
       url: `${site.url}/blog`,

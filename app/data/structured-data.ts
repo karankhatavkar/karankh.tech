@@ -34,7 +34,7 @@ export const structuredData = {
       alternateName: "karankhatavkar",
       url: site.url,
       jobTitle: "AI Research Engineer",
-      worksFor: { "@type": "Organization", name: "Aeronsystems" },
+      worksFor: { "@type": "Organization", name: "Aeron Systems" },
       description: profile.bio,
       email: profile.email,
       address: {

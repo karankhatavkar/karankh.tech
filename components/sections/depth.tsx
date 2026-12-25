@@ -35,20 +35,25 @@ function RepoIndex() {
                 </span>
                 <span className="text-[clamp(15px,1.15vw,18px)] font-[520] tracking-[-0.02em]">
                   {project.name}
+                  {/* No-break space: a long name never leaves its arrow alone
+                      on the next line. */}
+                  {"\u00a0"}
+                  <span
+                    aria-hidden
+                    className="ml-1 inline-block text-xs text-muted-foreground/60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  >
+                    ↗
+                  </span>
                 </span>
-                <span
-                  aria-hidden
-                  className="text-xs text-muted-foreground/60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                >
-                  ↗
-                </span>
-                <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                {/* Under the name on a phone, on the same indent as the text
+                    below it; out at the right edge from `sm` up. */}
+                <span className="w-full pl-[29px] font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:ml-auto sm:w-auto sm:pl-0">
                   {project.tech.join(" · ")}
                 </span>
               </div>
               <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out slides:grid-rows-[0fr] slides:group-hover:grid-rows-[1fr] slides:group-focus-within:grid-rows-[1fr] motion-reduce:transition-none">
                 <div className="overflow-hidden">
-                  <p className="max-w-[54ch] pt-1.5 pl-[calc(2ch+1rem)] text-[13px] leading-relaxed text-justify text-muted-foreground">
+                  <p className="max-w-[54ch] pt-1.5 pl-[29px] text-[13px] leading-relaxed text-pretty text-muted-foreground sm:text-justify">
                     {project.description}
                   </p>
                 </div>
@@ -123,7 +128,7 @@ function Toolkit() {
 export function Depth() {
   return (
     <Section id="depth" title={depth.heading} variant="display">
-      <p className="max-w-[68ch] text-[clamp(15px,1.05vw,17px)] leading-relaxed text-justify text-muted-foreground">
+      <p className="max-w-[68ch] text-[clamp(15px,1.05vw,17px)] leading-relaxed text-pretty text-muted-foreground sm:text-justify">
         {depth.support}
       </p>
       {/* The index takes the wider half: its rows carry a name, a stack line

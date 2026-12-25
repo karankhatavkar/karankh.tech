@@ -16,7 +16,7 @@ export function AboutStatement() {
   const [open, setOpen] = useState(false);
 
   const paragraph =
-    "text-[clamp(15px,1.05vw,17px)] leading-relaxed text-justify hyphens-auto text-muted-foreground";
+    "text-[clamp(15px,1.05vw,17px)] leading-relaxed text-pretty text-muted-foreground sm:text-justify sm:hyphens-auto";
 
   return (
     <div>

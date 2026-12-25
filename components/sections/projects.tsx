@@ -1,3 +1,6 @@
+import { ViewTransition } from "react";
+import Link from "next/link";
+
 import { featuredProjects, type FeaturedProject } from "@/app/data/projects";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -73,12 +76,19 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
           {project.eyebrow}
         </p>
         <CardTitle className="mt-4 text-2xl font-semibold tracking-tight">
-          {project.name}
+          {project.page ? (
+            // Becomes the headline of the page the footer links to.
+            <ViewTransition name={project.page.mark}>
+              <span className="block w-fit">{project.name}</span>
+            </ViewTransition>
+          ) : (
+            project.name
+          )}
         </CardTitle>
         <CardDescription>{project.tagline}</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm leading-relaxed text-justify text-muted-foreground">
+        <p className="text-sm leading-relaxed text-pretty text-muted-foreground sm:text-justify">
           {project.summary}
         </p>
 
@@ -99,7 +109,7 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
           {project.tech.join(" · ")}
         </p>
       </CardContent>
-      <CardFooter className="mt-auto items-center gap-3 border-t">
+      <CardFooter className="mt-auto flex-wrap items-center gap-3 border-t">
         <Button
           nativeButton={false}
           render={
@@ -115,6 +125,22 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
           <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
           Open demo
         </Button>
+        {project.page && (
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={
+              <Link
+                href={project.page.href}
+                transitionTypes={["nav-forward"]}
+                data-track="project_click"
+                data-track-label={`${project.name} · page`}
+              />
+            }
+          >
+            {project.page.label}
+          </Button>
+        )}
         {project.sourceHref ? (
           <Button
             variant="outline"
